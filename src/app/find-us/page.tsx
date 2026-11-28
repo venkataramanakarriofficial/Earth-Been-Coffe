@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {ArrowUpRight, MapPin, Phone, MessageCircle, Navigation} from 'lucide-react';
+import {ArrowUpRight, MapPin, Phone, MessageCircle} from 'lucide-react';
 import {siteContent} from '@/data/siteContent';
 import {locations} from '@/data/locations';
 import Link from 'next/link';
@@ -20,24 +20,17 @@ export default function FindUs() {
         <p className="visit-intro">Choose the location that works for you and open it directly in Google Maps.</p>
 
         <div className="locations-grid">
-          {locations.map((location, index) => (
+          {locations.map((location) => (
             <article className="location-card" key={location.id}>
-              {location.embedUrl ? (
-                <iframe
-                  title={`Map of Earth Been Coffee at ${location.name}`}
-                  src={location.embedUrl}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                />
-              ) : (
-                <div className="location-card__visual" aria-hidden="true">
-                  <span><Navigation size={34}/></span>
-                  <p>Open the map for the exact location</p>
-                </div>
-              )}
+              <iframe
+                title={`Map of Earth Been Coffee at ${location.name}`}
+                src={location.embedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
               <div className="location-card__content">
-                <p className="location-card__label">{index === 0 ? 'DALSTON' : 'NEW LOCATION'}</p>
+                <p className="location-card__label">{location.area}</p>
                 <h2>{location.name}</h2>
                 <p>{location.address}</p>
                 <a className="button green" href={location.mapsUrl} target="_blank" rel="noopener noreferrer">
