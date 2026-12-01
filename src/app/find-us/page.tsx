@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {ArrowUpRight, MapPin, Phone, MessageCircle} from 'lucide-react';
+import {ArrowUpRight, MapPin, Phone} from 'lucide-react';
 import {siteContent} from '@/data/siteContent';
 import {locations} from '@/data/locations';
 import Link from 'next/link';
@@ -10,8 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default function FindUs() {
-  const whatsapp = `https://wa.me/${siteContent.contact.phoneHref.replace(/\D/g, '')}`;
-
   return (
     <section className="visit-page section" id="contact">
       <div className="container">
@@ -43,7 +41,6 @@ export default function FindUs() {
 
         <div className="visit-contact-strip">
           <div><Phone size={21}/><span><strong>Call us</strong><a href={siteContent.contact.phoneHref}>{siteContent.contact.phoneDisplay}</a></span></div>
-          <div><MessageCircle size={21}/><span><strong>Questions?</strong><a href={whatsapp} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></span></div>
           <Link href="/menu" className="text-link">Browse our menu <ArrowUpRight size={16}/></Link>
         </div>
       </div>
